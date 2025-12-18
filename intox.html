@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.A.F.E. - Sistema de Alerta e Facilitação Emergencial</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); 
+            color: white; 
+            overflow-x: hidden;
+        }
+        
+        /* Header Animado */
+        header { 
+            background: linear-gradient(45deg, rgba(0,123,255,0.9), rgba(0,191,255,0.9)); 
+            padding: 1rem 0; 
+            position: fixed; 
+            width: 100%; 
+            top: 0; 
+            z-index: 1000; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            animation: slideDown 1s ease;
+        }
+        @keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+        
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: auto; padding: 0 2rem; }
+        .logo { font-size: 2rem; font-weight: 700; background: linear-gradient(45deg, #fff, #00d4ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        /* Hero Section Interativa */
+        .hero { 
+            height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 1000\"><defs><radialGradient id=\"a\" cx=\"50%\" cy=\"50%\"><stop offset=\"0%\" stop-color=\"%2300d4ff\"/><stop offset=\"100%\" stop-color=\"rgba(0,212,255,0)\"/></radialGradient></defs><circle cx=\"500\" cy=\"500\" r=\"500\" fill=\"url(%23a)\" opacity=\"0.3\"/></svg>'); 
+            position: relative; 
+            overflow: hidden;
+        }
+        .hero h1 { font-size: 4rem; margin-bottom: 1rem; animation: glow 2s ease-in-out infinite alternate; }
+        @keyframes glow { from { text-shadow: 0 0 20px #00d4ff; } to { text-shadow: 0 0 40px #00d4ff, 0 0 60px #00d4ff; } }
+        .panic-btn { 
+            background: linear-gradient(45deg, #ff416c, #ff4b2b); 
+            color: white; 
+            padding: 20px 50px; 
+            font-size: 1.5rem; 
+            border: none; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            transition: all 0.3s; 
+            box-shadow: 0 10px 30px rgba(255,65,108,0.4);
+            animation: pulse 2s infinite;
+            font-weight: 600;
+        }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        .panic-btn:hover { transform: scale(1.1); box-shadow: 0 20px 40px rgba(255,65,108,0.6); }
+        .panic-btn:active { animation: none; transform: scale(0.98); }
+        
+        /* Seções */
+        section { padding: 80px 0; max-width: 1200px; margin: auto; }
+        h2 { font-size: 3rem; text-align: center; margin-bottom: 3rem; background: linear-gradient(45deg, #00d4ff, #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        
+        /* Cards Animados */
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; padding: 0 2rem; }
+        .feature { 
+            background: rgba(255,255,255,0.1); 
+            padding: 2rem; 
+            border-radius: 20px; 
+            backdrop-filter: blur(10px); 
+            border: 1px solid rgba(255,255,255,0.2); 
+            transition: all 0.4s; 
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .feature::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); transition: left 0.5s;
+        }
+        .feature:hover::before { left: 100%; }
+        .feature:hover { transform: translateY(-10px); background: rgba(255,255,255,0.2); }
+        .feature h3 { color: #00d4ff; margin-bottom: 1rem; font-size: 1.5rem; }
+        
+        /* ROI Animado */
+        .roi { background: linear-gradient(135deg, #11998e, #38ef7d); color: #000; text-align: center; }
+        .roi-stats { display: flex; justify-content: space-around; flex-wrap: wrap; margin-top: 2rem; }
+        .stat { text-align: center; margin: 1rem; }
+        .stat-number { font-size: 3rem; font-weight: 700; color: #ff416c; }
+        
+        /* Equipa */
+        .team { display: flex; justify-content: center; flex-wrap: wrap; gap: 2rem; }
+        .team-member { text-align: center; padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 15px; transition: all 0.3s; }
+        .team-member:hover { transform: scale(1.05); }
+        
+        /* Footer */
+        footer { background: rgba(0,0,0,0.8); text-align: center; padding: 2rem; }
+        
+        /* Responsivo */
+        @media (max-width: 768px) { .hero h1 { font-size: 2.5rem; } .panic-btn { padding: 15px 30px; font-size: 1.2rem; } }
+        
+        /* Partículas de Fundo */
+        .particles { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .particle { position: absolute; width: 4px; height: 4px; background: #00d4ff; border-radius: 50%; animation: float 6s infinite linear; }
+        @keyframes float { 0% { transform: translateY(100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(-100px) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">S.A.F.E.</div>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <div class="particles" id="particles"></div>
+        <h1>Emergências mais rápidas,<br>vidas mais seguras</h1>
+        <p style="font-size: 1.5rem; margin-bottom: 2rem;">Botão de pânico digital com geolocalização em tempo real</p>
+        <button class="panic-btn" onclick="simulatePanic()">🆘 ATIVAR ALERTA 🆘</button>
+        <p style="margin-top: 2rem; opacity: 0.8;">Um toque. Localização automática. Resposta imediata.</p>
+    </section>
+    
+    <section id="problema">
+        <h2>O Problema do 112 Atual</h2>
+        <div class="features">
+            <div class="feature">
+                <h3>🚨 Chamadas em Série</h3>
+                <p>Processadas sem priorização geográfica - minutos perdidos</p>
+            </div>
+            <div class="feature">
+                <h3>📍 59% Falsas Chamadas</h3>
+                <p>Localização imprecisa sobrecarrega as equipas de emergência</p>
+            </div>
+            <div class="feature">
+                <h3>⏱️ Tempos Elevados</h3>
+                <p>Resposta lenta = vidas em risco desnecessário</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="solucao">
+        <h2>A Solução S.A.F.E.</h2>
+        <div class="features">
+            <div class="feature">
+                <h3>🆘 Botão de Pânico</h3>
+                <p>Um toque ativa GPS e alerta imediato às autoridades próximas</p>
+            </div>
+            <div class="feature">
+                <h3>📡 Geolocalização</h3>
+                <p>Local exato + ETA das equipas enviados automaticamente ao 112</p>
+            </div>
+            <div class="feature">
+                <h3>🚓 Despacho Inteligente</h3>
+                <p>Equipas mais próximas enviadas por algoritmo de proximidade</p>
+            </div>
+            <div class="feature">
+                <h3>❤️ Monitorização Médica</h3>
+                <p>Integração wearables: batimentos, oxigénio, deteção de quedas</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="roi" class="roi">
+        <h2>💰 ROI do S.A.F.E. - 144%</h2>
+        <p style="font-size: 1.5rem; margin-bottom: 1rem;"><strong>9,48 M€/ano</strong> → <strong style="color: #ff416c;">3,89 M€/ano</strong></p>
+        <div class="roi-stats">
+            <div class="stat">
+                <div class="stat-number">5,59 M€</div>
+                <div>Poupança Anual</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">144%</div>
+                <div>Retorno Investimento</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">1,44€</div>
+                <div>Por 1€ Investido</div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="equipa">
+        <h2>👥 Equipa Proponente</h2>
+        <div class="team">
+            <div class="team-member">Bernardo Graça</div>
+            <div class="team-member">Manuel Cardoso</div>
+            <div class="team-member">Pedro Mósca</div>
+            <div class="team-member">Rafael Candeias</div>
+        </div>
+        <p style="text-align: center; margin-top: 2rem; font-size: 1.2rem;">✅ Validado por docentes da Universidade de Lisboa</p>
+    </section>
+    
+    <footer>
+        <p>&copy; 2025 Projeto S.A.F.E. | <a href="mailto:projeto.safe@exemplo.pt" style="color: #00d4ff;">projeto.safe@exemplo.pt</a></p>
+    </footer>
+
+    <script>
+        // Partículas Flutuantes
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            for(let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                particles.appendChild(particle);
+            }
+        }
+        
+        // Simulação Botão Pânico
+        function simulatePanic() {
+            const btn = document.querySelector('.panic-btn');
+            btn.textContent = '🚨 ALERTA ENVIADO! 🚨';
+            btn.style.background = 'linear-gradient(45deg, #00ff88, #00cc6a)';
+            navigator.vibrate?.([200,100,200]);
+            
+            setTimeout(() => {
+                btn.textContent = '🆘 ATIVAR ALERTA 🆘';
+                btn.style.background = 'linear-gradient(45deg, #ff416c, #ff4b2b)';
+            }, 2000);
+        }
+        
+        // Scroll Suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Inicializar
+        window.onload = () => {
+            createParticles();
+            setTimeout(() => simulatePanic(), 1000);
+        };
+    </script>
+</body>
+</html>
